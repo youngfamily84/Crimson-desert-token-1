@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Crimson Desert Token</title>
+<style>
+body {
+  margin: 0;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Container */
+.logo {
+  position: relative;
+  width: 400px;
+  height: 400px;
+}
+
+/* 🌞 Pulsing Sun */
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff3c00, #8b0000);
+  animation: pulse 4s ease-in-out infinite;
+  filter: blur(2px);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+/* 🔺 Rotating Crystal */
+.crystal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 120px;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(145deg, #ff0000, #800000);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  animation: rotate 8s linear infinite, float 4s ease-in-out infinite;
+  box-shadow: 0 0 20px red;
+}
+
+@keyframes rotate {
+  from { transform: translate(-50%, -50%) rotateY(0deg); }
+  to { transform: translate(-50%, -50%) rotateY(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { top: 50%; }
+  50% { top: 47%; }
+}
+
+/* 🌬️ Sand Particles */
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: orange;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sandMove linear infinite;
+}
+
+@keyframes sandMove {
+  0% {
+    transform: translateX(-200px) translateY(0);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateX(200px) translateY(-30px);
+    opacity: 0;
+  }
+}
+
+/* 🔥 Heat Distortion (simple shimmer) */
+.heat {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 60%, rgba(255,100,0,0.1));
+  animation: heatwave 3s infinite ease-in-out;
+}
+
+@keyframes heatwave {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02) skewX(1deg); }
+}
+
+/* Text */
+.text {
+  position: absolute;
+  bottom: -60px;
+  width: 100%;
+  text-align: center;
+  color: #ff3c00;
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 0 10px red;
+}
+</style>
+</head>
+<body>
+
+<div class="logo">
+  <div class="heat"></div>
+  <div class="sun"></div>
+  <div class="crystal"></div>
+
+  <!-- Sand particles -->
+  <div class="particle" style="top:30%; animation-duration:5s;"></div>
+  <div class="particle" style="top:60%; animation-duration:7s;"></div>
+  <div class="particle" style="top:40%; animation-duration:6s;"></div>
+  <div class="particle" style="top:70%; animation-duration:8s;"></div>
+
+  <div class="text">$CDT</div>
+</div>
+
+</body>
+</html>
